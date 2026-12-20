@@ -31,7 +31,7 @@ button { font: inherit; }
 
 .hero { position: relative; display: grid; grid-template-columns: 1.06fr .94fr; min-height: 620px; padding: 90px 10.2% 92px 12.1%; align-items: center; overflow: hidden; }
 .hero-copy { position: relative; z-index: 2; padding: 15px 20px 20px 0; animation: rise-in 650ms both; }
-.eyebrow, .section-label, .section-aside, .art-topline, .art-caption, .art-index, .project-number, .project-status, .visual-header, .visual-footer, .timeline-year, .timeline-type, .skills-note, .contact-stamp { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0; }
+.eyebrow, .section-label, .section-aside, .art-topline, .art-caption, .art-index, .project-number, .project-status, .visual-header, .visual-footer, .achievement-meta, .timeline-year, .timeline-type, .skills-note, .contact-stamp { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0; }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; }
 .status-dot { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #6d8b49; box-shadow: 0 0 0 3px rgb(109 139 73 / 13%); }
 .eyebrow-divider { color: var(--red); }
@@ -97,7 +97,25 @@ h1 em, h2 em { color: var(--red); font-weight: 500; }
 .point-b { top: 61%; left: 29%; width: 4px; height: 4px; background: #ed8868; }
 .point-c { top: 72%; left: 72%; width: 4px; height: 4px; }
 
-.journey-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding: 100px 12.1%; background: var(--paper-dark); }
+.achievements-section { padding: 92px 12.1% 103px; background: var(--paper-dark); }
+.achievements-intro { margin-bottom: 40px; }
+.achievements-intro h2 { margin: 0; font-family: var(--display); font-size: clamp(34px, 4vw, 52px); font-weight: 500; line-height: 1.2; }
+.achievement-featured { display: grid; grid-template-columns: 1fr minmax(260px, 340px); gap: 40px; align-items: center; padding: 32px 0 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.achievement-featured + .achievement-featured { border-top: 0; }
+.achievement-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; font-size: 9px; }
+.achievement-rank { padding: 3px 8px; background: var(--acid); color: var(--ink); font-weight: 500; }
+.achievement-event { color: var(--red); }
+.achievement-featured h3, .achievement-card h3 { margin: 0 0 10px; font-family: var(--display); font-size: 32px; font-weight: 500; line-height: 1.2; }
+.achievement-card h3 { font-size: 26px; }
+.achievement-summary { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+.achievement-detail { max-width: 520px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.achievement-detail-small { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.achievement-media { margin: 0; justify-self: end; width: 100%; }
+.achievement-media img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.achievements-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; align-items: start; margin-top: 32px; }
+.achievement-card { padding: 0; }
+
+.journey-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding: 100px 12.1%; background: var(--paper); }
 .journey-heading h2 { margin: 36px 0 0; font-family: var(--display); font-size: clamp(42px, 4.8vw, 62px); font-weight: 500; line-height: 1.15; }
 .journey-content { border-top: 1px solid #c9c6bc; }
 .timeline-item { display: grid; grid-template-columns: 70px 1fr auto; gap: 16px; align-items: start; padding: 23px 0; border-bottom: 1px solid #c9c6bc; }
@@ -131,12 +149,15 @@ h1 em, h2 em { color: var(--red); font-weight: 500; }
 
 @media (min-width: 1500px) {
   .hero { padding-right: max(10.2%, calc((100vw - 1200px) / 2)); padding-left: max(12.1%, calc((100vw - 1160px) / 2)); }
-  .intro-band, .work-section, .journey-section, .skills-strip, .contact-section { padding-right: max(12.1%, calc((100vw - 1160px) / 2)); padding-left: max(12.1%, calc((100vw - 1160px) / 2)); }
+  .intro-band, .work-section, .achievements-section, .journey-section, .skills-strip, .contact-section { padding-right: max(12.1%, calc((100vw - 1160px) / 2)); padding-left: max(12.1%, calc((100vw - 1160px) / 2)); }
 }
 @media (max-width: 900px) {
   .hero { min-height: 550px; padding: 72px 8%; }
   .hero-art { width: 100%; }
-  .intro-band, .work-section, .journey-section, .skills-strip, .contact-section { padding-right: 8%; padding-left: 8%; }
+  .intro-band, .work-section, .achievements-section, .journey-section, .skills-strip, .contact-section { padding-right: 8%; padding-left: 8%; }
+  .achievement-featured { grid-template-columns: 1fr; gap: 24px; }
+  .achievement-media { max-width: 380px; justify-self: start; }
+  .achievements-grid { grid-template-columns: 1fr; gap: 28px; }
   .project { grid-template-columns: 35px 1fr minmax(190px, .7fr); gap: 18px; }
   .skills-strip { grid-template-columns: 1fr auto; }
   .skills-strip .section-label { grid-column: 1 / -1; }
@@ -160,7 +181,9 @@ h1 em, h2 em { color: var(--red); font-weight: 500; }
   .hero-intro { max-width: 440px; font-size: 14px; }
   .hero-art { width: min(100%, 430px); justify-self: center; }
   .art-index, .hero-side-note { display: none; }
-  .intro-band, .work-section, .journey-section { padding: 68px 7%; }
+  .intro-band, .work-section, .achievements-section, .journey-section { padding: 68px 7%; }
+  .achievements-intro { margin-bottom: 28px; }
+  .achievement-card h3 { font-size: 26px; }
   .intro-content { grid-template-columns: 1fr; gap: 23px; margin-top: 28px; }
   .intro-content h2 { font-size: 37px; }
   .intro-detail { font-size: 12px; }

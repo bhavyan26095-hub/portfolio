@@ -28,7 +28,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     }
   }, { threshold: 0.12 });
 
-  document.querySelectorAll(".intro-content, .project, .journey-heading, .journey-content, .skills-strip, .contact-content").forEach((element) => {
+  document.querySelectorAll(".intro-content, .project, .achievements-intro, .achievement-featured, .achievement-card, .journey-heading, .journey-content, .skills-strip, .contact-content").forEach((element) => {
     element.setAttribute("data-reveal", "");
     revealObserver.observe(element);
   });
